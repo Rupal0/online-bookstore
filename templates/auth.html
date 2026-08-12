@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ action }}</h2>
+<form method="POST" style="background: white; padding: 20px; border-radius: 5px; max-width: 300px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+    <div style="margin-bottom: 10px;">
+        <label>Username:</label><br>
+        <input type="text" name="username" required style="width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box;">
+    </div>
+    <div style="margin-bottom: 15px;">
+        <label>Password:</label><br>
+        <input type="password" name="password" required style="width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box;">
+    </div>
+    <button type="submit" style="width: 100%; padding: 10px; background: #007BFF; color: white; border: none; cursor: pointer; border-radius: 3px;">
+        {{ action }}
+    </button>
+</form>
+{% endblock %}

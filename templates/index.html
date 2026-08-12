@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Available Books</h2>
+<div style="display: flex; gap: 20px; flex-wrap: wrap;">
+    {% for book in books %}
+    <div style="background: white; padding: 15px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); width: 200px;">
+        <h3>{{ book.title }}</h3>
+        <p>By {{ book.author }}</p>
+        <p><strong>${{ "%.2f"|format(book.price) }}</strong></p>
+        <p>Stock: {{ book.stock }}</p>
+        {% if current_user.is_authenticated %}
+            <form action="{{ url_for('add_to_cart', book_id=book.id) }}" method="POST">
+                <button type="submit" style="width: 100%; padding: 8px; background: #28a745; color: white; border: none; cursor: pointer;">Add to Cart</button>
+            </form>
+        {% else %}
+            <p><em>Login to buy</em></p>
+        {% endif %}
+    </div>
+    {% else %}
+    <p>No books available right now. Check back later!</p>
+    {% endfor %}
+</div>
+{% endblock %}
